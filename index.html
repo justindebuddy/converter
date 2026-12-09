@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101322">
+<title>AVI2MP4 — 在线视频转换器</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f5f6ff;background:#0d1020;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#34356a 0,transparent 36%),radial-gradient(ellipse at 100% 20%,#174d59 0,transparent 30%),#0d1020;padding:34px 18px 48px}
+.wrap{width:min(100%,850px);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:58px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#8b7cff,#41d7c5);color:#101322;font-size:19px}
+.pill{font-size:12px;color:#b9c2d8;border:1px solid #343b55;padding:7px 11px;border-radius:99px}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{color:#80e4d7;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-2px;margin:15px 0 13px}
+h1 span{background:linear-gradient(90deg,#a99bff,#60e6d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#aeb6cb;line-height:1.7;margin:0 auto;max-width:570px;font-size:15px}
+.panel{background:rgba(22,27,47,.88);border:1px solid #303750;border-radius:25px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 80px #0005;backdrop-filter:blur(16px)}
+.drop{border:1.5px dashed #59627f;border-radius:19px;min-height:220px;display:grid;place-items:center;text-align:center;padding:26px 16px;background:linear-gradient(145deg,#252b48aa,#18243aaa);cursor:pointer;transition:.2s}
+.drop:hover,.drop.drag{border-color:#75e5d7;background:#253c4aaa;transform:translateY(-1px)}
+.upload-icon{width:58px;height:58px;margin:0 auto 15px;border-radius:18px;display:grid;place-items:center;background:#343b62;color:#9ef2e7;font-size:27px}
+.drop strong{display:block;font-size:17px}
+.drop p{margin:8px 0 0;color:#9da8c1;font-size:13px}
+.drop small{display:block;margin-top:12px;color:#75819c;font-size:11px}
+input{display:none}
+.file-card{display:none;align-items:center;gap:13px;margin-top:17px;padding:14px;border-radius:15px;background:#222941;border:1px solid #343e5b}
+.file-icon{width:42px;height:42px;display:grid;place-items:center;background:#343b62;border-radius:12px;font-size:20px}
+.file-meta{min-width:0;flex:1}
+.filename{font-weight:700;overflow-wrap:anywhere;font-size:13px}
+.filesize{font-size:12px;color:#9da8c1;margin-top:5px}
+.remove{border:0;background:transparent;color:#aeb8ce;font-size:21px;cursor:pointer;padding:6px}
+.actions{display:flex;gap:10px;margin-top:18px}
+button{font:inherit}
+.convert{flex:1;border:0;border-radius:14px;padding:15px 18px;color:#101322;font-weight:800;background:linear-gradient(100deg,#a99bff,#66e5d3);cursor:pointer;transition:.2s}
+.convert:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.convert:disabled{opacity:.4;cursor:not-allowed}
+.progress-wrap{display:none;margin-top:21px}
+.progress-top{display:flex;justify-content:space-between;color:#c5cce0;font-size:12px;margin-bottom:9px}
+.track{height:9px;background:#303751;border-radius:99px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#a99bff,#66e5d3);border-radius:99px;transition:width .25s}
+.status{min-height:24px;color:#aeb8ce;font-size:13px;line-height:1.5;margin-top:13px}
+.download{display:none;margin-top:14px;width:100%;text-align:center;text-decoration:none;padding:14px;border-radius:14px;background:#b6f3df;color:#10251f;font-weight:800}
+.download:hover{filter:brightness(1.04)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:17px}
+.feature{padding:15px 13px;border:1px solid #29324b;border-radius:15px;background:#171d32}
+.feature b{display:block;font-size:12px;margin:7px 0 4px}
+.feature span{font-size:11px;color:#8e9ab5;line-height:1.5}
+.feature i{font-style:normal;font-size:18px}
+footer{text-align:center;color:#697590;font-size:11px;line-height:1.7;margin-top:25px}
+@media(max-width:560px){body{padding:22px 13px 35px}nav{margin-bottom:40px}.pill{font-size:10px}.features{grid-template-columns:1fr}.feature{display:flex;align-items:center;gap:12px}.feature b{margin:0 0 3px}.feature i{font-size:22px}.actions{flex-direction:column}.convert{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="logo">▶</div><span>AVI2MP4</span></div><div class="pill">✦ FREE · IN-BROWSER</div></nav>
+<header class="hero">
+<div class="eyebrow">SIMPLE VIDEO CONVERSION</div>
+<h1>把视频转换成 <span>MP4</span></h1>
+<p class="lead">快速、简单地将 AVI 视频转换为 MP4。文件在你的设备上处理，不会上传到我们的网站。</p>
+</header>
+<main class="panel">
+<label class="drop" id="drop" for="picker">
+<div><div class="upload-icon">↥</div><strong>拖放 AVI 文件到这里</strong><p>或者 <u>点击选择文件</u></p><small>支持 AVI 格式 · 建议使用 Chrome / Edge</small></div>
+</label>
+<input id="picker" type="file" accept=".avi,video/x-msvideo,video/avi">
+<div class="file-card" id="fileCard">
+<div class="file-icon">🎞</div><div class="file-meta"><div class="filename" id="filename"></div><div class="filesize" id="filesize"></div></div>
+<button class="remove" id="remove" aria-label="移除文件" title="移除文件">×</button>
+</div>
+<div class="actions"><button class="convert" id="convert" disabled>转换为 MP4　→</button></div>
+<div class="progress-wrap" id="progressWrap"><div class="progress-top"><span id="progressLabel">准备中…</span><b id="percent">0%</b></div><div class="track"><div class="bar" id="bar"></div></div></div>
+<div class="status" id="status" role="status" aria-live="polite">选择一个 AVI 文件即可开始。</div>
+<a class="download" id="download" href="#" download>↓　下载 MP4 文件</a>
+</main>
+<section class="features">
+<div class="feature"><i>🔒</i><div><b>本地处理</b><span>视频不会上传到应用服务器。</span></div></div>
+<div class="feature"><i>⚡</i><div><b>高质量转换</b><span>使用 H.264 视频与 AAC 音频编码。</span></div></div>
+<div class="feature"><i>🌐</i><div><b>无需安装</b><span>使用现代浏览器即可操作。</span></div></div>
+</section>
+<footer>AVI2MP4 · Powered by FFmpeg WebAssembly<br>首次使用需联网加载 FFmpeg 组件；大文件转换可能需要较多内存。</footer>
+</div>
+<script type="module">
+const picker=document.querySelector('#picker'),drop=document.querySelector('#drop'),fileCard=document.querySelector('#fileCard');
+const filename=document.querySelector('#filename'),filesize=document.querySelector('#filesize'),convert=document.querySelector('#convert');
+const statusEl=document.querySelector('#status'),progressWrap=document.querySelector('#progressWrap'),bar=document.querySelector('#bar');
+const percent=document.querySelector('#percent'),progressLabel=document.querySelector('#progressLabel'),download=document.querySelector('#download');
+let selected=null,engine=null,busy=false,downloadUrl=null;
+const say=t=>statusEl.textContent=t;
+const progress=(n,label)=>{const v=Math.max(0,Math.min(100,Math.round(n)));bar.style.width=v+'%';percent.textContent=v+'%';if(label)progressLabel.textContent=label;};
+function clearDownload(){if(downloadUrl){URL.revokeObjectURL(downloadUrl);downloadUrl=null;}download.removeAttribute('href');download.style.display='none';}
+function setFile(file){
+ if(!file)return;
+ if(!file.name.toLowerCase().endsWith('.avi')){say('请选择 AVI 格式的文件。');return;}
+ selected=file;filename.textContent=file.name;filesize.textContent=(file.size/1048576).toFixed(1)+' MB';
+ fileCard.style.display='flex';convert.disabled=false;clearDownload();progressWrap.style.display='none';say('文件已准备好，可以开始转换。');
+}
+picker.addEventListener('change',()=>setFile(picker.files?.[0]));
+['dragenter','dragover'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('drag');}));
+['dragleave','drop'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('drag');}));
+drop.addEventListener('drop',e=>setFile(e.dataTransfer?.files?.[0]));
+document.querySelector('#remove').addEventListener('click',()=>{if(busy)return;selected=null;picker.value='';fileCard.style.display='none';convert.disabled=true;clearDownload();progressWrap.style.display='none';say('选择一个 AVI 文件即可开始。');});
+async function loadEngine(){
+ if(engine)return engine;
+ say('正在加载 FFmpeg 转换引擎，首次使用需要一点时间…');
+ const [{FFmpeg},{toBlobURL}] = await Promise.all([
+  import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/esm/index.js'),
+  import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js')
+ ]);
+ engine=new FFmpeg();
+ engine.on('progress',({progress:p})=>progress(p*100,'正在转换…'));
+ const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
+ await engine.load({
+  coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),
+  wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')
+ });
+ return engine;
+}
+convert.addEventListener('click',async()=>{
+ if(!selected||busy)return;
+ busy=true;convert.disabled=true;clearDownload();progressWrap.style.display='block';progress(0,'准备转换…');
+ let eng;
+ try{
+  eng=await loadEngine();
+  say('正在读取视频文件…');
+  await eng.writeFile('source.avi',new Uint8Array(await selected.arrayBuffer()));
+  say('正在转换视频，请保持页面开启…');
+  await eng.exec(['-i','source.avi','-c:v','libx264','-preset','ultrafast','-crf','23','-c:a','aac','-b:a','128k','-movflags','+faststart','result.mp4']);
+  const data=await eng.readFile('result.mp4');
+  const blob=new Blob([data],{type:'video/mp4'});
+  downloadUrl=URL.createObjectURL(blob);download.href=downloadUrl;
+  download.download=selected.name.replace(/\.avi$/i,'')+'.mp4';download.style.display='block';
+  progress(100,'转换完成');say('转换成功！你的 MP4 文件已经准备好。');
+  await eng.deleteFile('source.avi');await eng.deleteFile('result.mp4');
+ }catch(err){
+  console.error(err);say('转换失败：'+(err?.message||String(err))+'。请确认网络连接正常，或尝试较小的视频文件。');
+ }finally{busy=false;convert.disabled=!selected;}
+});
+window.addEventListener('beforeunload',()=>{if(downloadUrl)URL.revokeObjectURL(downloadUrl);});
+</script>
+</body>
+</html>
